@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  host:
+    name: Ban gate, host build and unit tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: ls -d /Applications/Xcode*.app | sort -V | tail -1 | xargs -I{} sudo xcode-select -s {}
+      - run: Scripts/check-bans.sh
+      - run: swift build -Xswiftc -warnings-as-errors
+      - run: swift test -Xswiftc -warnings-as-errors
+  ios:
+    name: iOS build and UI tests
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select the newest Xcode
+        run: ls -d /Applications/Xcode*.app | sort -V | tail -1 | xargs -I{} sudo xcode-select -s {}
+      - run: Scripts/build.sh
+      - run: Scripts/build-demo.sh
+      - name: UI tests
+        run: Scripts/test-ui.sh "$(xcrun simctl list devices available | grep -o 'iPhone [0-9]*' | sort -V | tail -1)"

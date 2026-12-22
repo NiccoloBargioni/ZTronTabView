@@ -1,0 +1,11 @@
+.DS_Store
+/.build
+/Demo/.build
+/Demo/DerivedData
+/Packages
+xcuserdata/
+DerivedData/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+*.xcscmblueprint
+/docs/parity/captures/
+docs/parity/dumps/
