@@ -52,6 +52,10 @@ Modifiers (all environment-based, apply them to the `ZTronTabView` or above it):
 
 Inside a page, `@Environment(\.ztronTabIsSelected)` tells whether the page is the one on screen.
 
+The full mapping of SwiftUI's `TabView` API to ZTron's is in [docs/API-parity.md](docs/API-parity.md). On a release
+that predates an entry point, ZTron backports it in that release's own idiom (the More screen as the compact sidebar, a
+split-view sidebar on iPadOS 15–17, a strip above the classic bar for the bottom accessory) instead of dropping it.
+
 ## What is reproduced
 
 Everything is measured from UIKit's live view hierarchy (frames, fonts, colours, effects) through the demo's dump

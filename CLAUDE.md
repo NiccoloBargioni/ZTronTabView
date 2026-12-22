@@ -59,4 +59,5 @@
 - `TabView/Model`: measured geometry tables and policies (`ZTronGlassBottomBarLayout`, `ZTronTabBarOverflow`, generation).
 - `TabView/Chrome`: the bars (glass bottom, classic bottom, iPad top bar, sidebar, More screen, badge, platter).
 - `TabView/Host`: `ZTronTabView` itself and the chrome resolution.
+- `docs/API-parity.md`: the SwiftUI → ZTron API mapping and the per-release backport designs (the spec for new API: no empty fallbacks).
 - `docs/parity/`: measurement notes; `docs/parity/captures` and `docs/parity/dumps` are gitignored raw data.
